@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShieldHer – Smart Women Safety</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- Splash Screen -->
+    <div id="splash" class="screen active">
+      <div class="splash-content">
+        <div class="logo-ring">
+          <svg viewBox="0 0 80 80" width="80" height="80">
+            <circle cx="40" cy="40" r="36" stroke="#FF1744" stroke-width="3" fill="none" stroke-dasharray="226" stroke-dashoffset="226" class="ring-anim"/>
+            <text x="40" y="46" text-anchor="middle" font-size="28" fill="#FF1744">🛡️</text>
+          </svg>
+        </div>
+        <h1 class="brand">ShieldHer</h1>
+        <p class="tagline">"Smart Protection for Every Woman"</p>
+        <div class="splash-loader"><div class="loader-bar"></div></div>
+      </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="home" class="screen">
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span class="time" id="clock">9:41</span>
+        <div class="status-icons">
+          <span class="ai-badge pulse-badge">🤖 AI Active</span>
+          <span>📶</span><span>🔋</span>
+        </div>
+      </div>
+
+      <!-- Header -->
+      <div class="header">
+        <div class="header-left">
+          <div class="avatar">S</div>
+          <div>
+            <p class="greeting">Good Morning,</p>
+            <p class="username">Sarah</p>
+          </div>
+        </div>
+        <button class="icon-btn" onclick="showScreen('settings')">⚙️</button>
+      </div>
+
+      <!-- Safety Status -->
+      <div class="safety-card safe" id="safetyCard">
+        <div class="safety-dot"></div>
+        <div>
+          <p class="safety-label">Safety Status</p>
+          <p class="safety-status" id="safetyStatus">You are Safe</p>
+        </div>
+        <span class="safety-icon">✅</span>
+      </div>
+
+      <!-- SOS Button -->
+      <div class="sos-section">
+        <div class="sos-rings">
+          <div class="sos-ring r1"></div>
+          <div class="sos-ring r2"></div>
+          <div class="sos-ring r3"></div>
+          <button class="sos-btn" id="sosBtn" onclick="triggerSOS()">
+            <span class="sos-text">SOS</span>
+            <span class="sos-sub">Hold for Emergency</span>
+          </button>
+        </div>
+        <p class="sos-hint">Press & hold for 2 seconds · Say <strong>"Help"</strong> to activate</p>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="section-title">Quick Actions</div>
+      <div class="quick-grid">
+        <button class="quick-card" onclick="showScreen('tracking')">
+          <span class="qicon">📍</span>
+          <span>Live Track</span>
+        </button>
+        <button class="quick-card" onclick="triggerFakeCall()">
+          <span class="qicon">📞</span>
+          <span>Fake Call</span>
+        </button>
+        <button class="quick-card" onclick="showScreen('nearby')">
+          <span class="qicon">🏥</span>
+          <span>Nearby Help</span>
+        </button>
+        <button class="quick-card" onclick="showScreen('contacts')">
+          <span class="qicon">👥</span>
+          <span>Contacts</span>
+        </button>
+      </div>
+
+      <!-- AI Detection Banner -->
+      <div class="ai-banner" onclick="showScreen('ai')">
+        <div class="ai-banner-left">
+          <span class="ai-icon">🤖</span>
+          <div>
+            <p class="ai-title">AI Danger Detection</p>
+            <p class="ai-sub">Monitoring sounds & movements</p>
+          </div>
+        </div>
+        <div class="ai-status-dot"></div>
+      </div>
+
+      <!-- Bottom Nav -->
+      <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="showScreen('home')"><span>🏠</span><span>Home</span></button>
+        <button class="nav-btn" onclick="showScreen('tracking')"><span>📍</span><span>Track</span></button>
+        <button class="nav-btn" onclick="showScreen('ai')"><span>🤖</span><span>AI</span></button>
+        <button class="nav-btn" onclick="showScreen('nearby')"><span>🗺️</span><span>Nearby</span></button>
+        <button class="nav-btn" onclick="showScreen('settings')"><span>⚙️</span><span>Settings</span></button>
+      </nav>
+    </div>
+
+    <!-- SOS Active Screen -->
+    <div id="sos-active" class="screen sos-screen">
+      <div class="sos-active-content">
+        <div class="sos-countdown" id="sosCountdown">3</div>
+        <p class="sos-active-title">SOS ACTIVATED</p>
+        <p class="sos-active-sub">Alerting your trusted contacts & emergency services</p>
+        <div class="alert-steps">
+          <div class="alert-step done" id="step1">✅ Location captured</div>
+          <div class="alert-step sending" id="step2">📡 Sending SMS alerts...</div>
+          <div class="alert-step" id="step3">🚨 Notifying Police</div>
+          <div class="alert-step" id="step4">📞 Calling emergency contact</div>
+        </div>
+        <button class="cancel-btn" onclick="cancelSOS()">Cancel SOS</button>
+      </div>
+    </div>
+
+    <!-- Live Tracking Screen -->
+    <div id="tracking" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>Live Location Tracking</h2>
+      </div>
+      <div class="map-container">
+        <div class="map-bg">
+          <div class="map-grid"></div>
+          <div class="map-pin pulse-pin">📍</div>
+          <div class="map-label">Your Location<br/><small>Sector 12, New Delhi</small></div>
+          <div class="map-radius"></div>
+        </div>
+        <div class="map-info">
+          <span>🛰️ GPS Active</span>
+          <span>Accuracy: ±5m</span>
+        </div>
+      </div>
+      <div class="tracking-options">
+        <button class="track-btn active-track" onclick="shareLocation()">
+          📤 Share Live Location
+        </button>
+        <div class="share-targets">
+          <div class="share-chip">👩 Mom</div>
+          <div class="share-chip">👨 Dad</div>
+          <div class="share-chip">👮 Police</div>
+          <div class="share-chip add-chip" onclick="showScreen('contacts')">+ Add</div>
+        </div>
+      </div>
+      <div class="location-history">
+        <p class="section-title" style="margin:0 0 8px">Location History</p>
+        <div class="history-item"><span>🕐 2 min ago</span><span>Sector 12, New Delhi</span></div>
+        <div class="history-item"><span>🕐 15 min ago</span><span>Connaught Place</span></div>
+        <div class="history-item"><span>🕐 1 hr ago</span><span>Home – Safe Zone</span></div>
+      </div>
+      <nav class="bottom-nav">
+        <button class="nav-btn" onclick="showScreen('home')"><span>🏠</span><span>Home</span></button>
+        <button class="nav-btn active" onclick="showScreen('tracking')"><span>📍</span><span>Track</span></button>
+        <button class="nav-btn" onclick="showScreen('ai')"><span>🤖</span><span>AI</span></button>
+        <button class="nav-btn" onclick="showScreen('nearby')"><span>🗺️</span><span>Nearby</span></button>
+        <button class="nav-btn" onclick="showScreen('settings')"><span>⚙️</span><span>Settings</span></button>
+      </nav>
+    </div>
+
+    <!-- AI Detection Screen -->
+    <div id="ai" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>AI Danger Detection</h2>
+      </div>
+      <div class="ai-hero">
+        <div class="ai-orb">
+          <div class="orb-ring or1"></div>
+          <div class="orb-ring or2"></div>
+          <span class="orb-icon">🤖</span>
+        </div>
+        <p class="ai-hero-title">AI Shield Active</p>
+        <p class="ai-hero-sub">Continuously monitoring your environment</p>
+      </div>
+      <div class="ai-sensors">
+        <div class="sensor-card active-sensor">
+          <span class="sensor-icon">🎙️</span>
+          <div>
+            <p class="sensor-name">Sound Analysis</p>
+            <p class="sensor-desc">Detecting screams, distress calls</p>
+          </div>
+          <div class="sensor-wave">
+            <div class="wave-bar" style="height:8px"></div>
+            <div class="wave-bar" style="height:20px"></div>
+            <div class="wave-bar" style="height:14px"></div>
+            <div class="wave-bar" style="height:24px"></div>
+            <div class="wave-bar" style="height:10px"></div>
+          </div>
+        </div>
+        <div class="sensor-card active-sensor">
+          <span class="sensor-icon">📱</span>
+          <div>
+            <p class="sensor-name">Motion Analysis</p>
+            <p class="sensor-desc">Detecting sudden falls, struggles</p>
+          </div>
+          <span class="sensor-ok">Normal</span>
+        </div>
+        <div class="sensor-card active-sensor">
+          <span class="sensor-icon">🌍</span>
+          <div>
+            <p class="sensor-name">Location Pattern</p>
+            <p class="sensor-desc">Detecting unsafe zones & routes</p>
+          </div>
+          <span class="sensor-ok">Safe</span>
+        </div>
+        <div class="sensor-card active-sensor">
+          <span class="sensor-icon">🗣️</span>
+          <div>
+            <p class="sensor-name">Voice Command</p>
+            <p class="sensor-desc">Listening for "Help", "SOS"</p>
+          </div>
+          <span class="sensor-ok">Ready</span>
+        </div>
+      </div>
+      <div class="ai-log">
+        <p class="section-title" style="margin:0 0 8px">Recent AI Events</p>
+        <div class="log-item safe-log">✅ 09:30 – All clear, environment safe</div>
+        <div class="log-item safe-log">✅ 09:15 – Normal movement detected</div>
+        <div class="log-item warn-log">⚠️ 08:50 – Unusual sound detected (false alarm)</div>
+      </div>
+      <nav class="bottom-nav">
+        <button class="nav-btn" onclick="showScreen('home')"><span>🏠</span><span>Home</span></button>
+        <button class="nav-btn" onclick="showScreen('tracking')"><span>📍</span><span>Track</span></button>
+        <button class="nav-btn active" onclick="showScreen('ai')"><span>🤖</span><span>AI</span></button>
+        <button class="nav-btn" onclick="showScreen('nearby')"><span>🗺️</span><span>Nearby</span></button>
+        <button class="nav-btn" onclick="showScreen('settings')"><span>⚙️</span><span>Settings</span></button>
+      </nav>
+    </div>
+
+    <!-- Nearby Help Screen -->
+    <div id="nearby" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>Nearby Help</h2>
+      </div>
+      <div class="nearby-tabs">
+        <button class="ntab active" onclick="filterNearby('all', this)">All</button>
+        <button class="ntab" onclick="filterNearby('police', this)">Police</button>
+        <button class="ntab" onclick="filterNearby('hospital', this)">Hospital</button>
+        <button class="ntab" onclick="filterNearby('shelter', this)">Shelter</button>
+      </div>
+      <div class="nearby-list" id="nearbyList">
+        <div class="nearby-card" data-type="police">
+          <div class="nearby-icon police-icon">👮</div>
+          <div class="nearby-info">
+            <p class="nearby-name">Sector 12 Police Station</p>
+            <p class="nearby-dist">📍 0.4 km away · Open 24/7</p>
+          </div>
+          <button class="call-btn" onclick="callPlace('Police Station')">📞</button>
+        </div>
+        <div class="nearby-card" data-type="hospital">
+          <div class="nearby-icon hospital-icon">🏥</div>
+          <div class="nearby-info">
+            <p class="nearby-name">City General Hospital</p>
+            <p class="nearby-dist">📍 0.8 km away · Emergency Open</p>
+          </div>
+          <button class="call-btn" onclick="callPlace('Hospital')">📞</button>
+        </div>
+        <div class="nearby-card" data-type="police">
+          <div class="nearby-icon police-icon">👮</div>
+          <div class="nearby-info">
+            <p class="nearby-name">Women's Help Center</p>
+            <p class="nearby-dist">📍 1.2 km away · 24/7 Support</p>
+          </div>
+          <button class="call-btn" onclick="callPlace('Help Center')">📞</button>
+        </div>
+        <div class="nearby-card" data-type="shelter">
+          <div class="nearby-icon shelter-icon">🏠</div>
+          <div class="nearby-info">
+            <p class="nearby-name">Safe House Shelter</p>
+            <p class="nearby-dist">📍 1.5 km away · Women Only</p>
+          </div>
+          <button class="call-btn" onclick="callPlace('Safe House')">📞</button>
+        </div>
+        <div class="nearby-card" data-type="hospital">
+          <div class="nearby-icon hospital-icon">🏥</div>
+          <div class="nearby-info">
+            <p class="nearby-name">Apollo Clinic</p>
+            <p class="nearby-dist">📍 2.1 km away · 24hr Emergency</p>
+          </div>
+          <button class="call-btn" onclick="callPlace('Apollo Clinic')">📞</button>
+        </div>
+      </div>
+      <nav class="bottom-nav">
+        <button class="nav-btn" onclick="showScreen('home')"><span>🏠</span><span>Home</span></button>
+        <button class="nav-btn" onclick="showScreen('tracking')"><span>📍</span><span>Track</span></button>
+        <button class="nav-btn" onclick="showScreen('ai')"><span>🤖</span><span>AI</span></button>
+        <button class="nav-btn active" onclick="showScreen('nearby')"><span>🗺️</span><span>Nearby</span></button>
+        <button class="nav-btn" onclick="showScreen('settings')"><span>⚙️</span><span>Settings</span></button>
+      </nav>
+    </div>
+
+    <!-- Contacts Screen -->
+    <div id="contacts" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>Trusted Contacts</h2>
+      </div>
+      <div class="contacts-list">
+        <div class="contact-card">
+          <div class="contact-avatar" style="background:#FF1744">M</div>
+          <div class="contact-info">
+            <p class="contact-name">Mom</p>
+            <p class="contact-num">+91 98765 43210</p>
+          </div>
+          <div class="contact-actions">
+            <button class="c-btn" onclick="callPlace('Mom')">📞</button>
+            <button class="c-btn" onclick="sendSMS('Mom')">💬</button>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-avatar" style="background:#1565C0">D</div>
+          <div class="contact-info">
+            <p class="contact-name">Dad</p>
+            <p class="contact-num">+91 98765 43211</p>
+          </div>
+          <div class="contact-actions">
+            <button class="c-btn" onclick="callPlace('Dad')">📞</button>
+            <button class="c-btn" onclick="sendSMS('Dad')">💬</button>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-avatar" style="background:#2E7D32">R</div>
+          <div class="contact-info">
+            <p class="contact-name">Riya (Best Friend)</p>
+            <p class="contact-num">+91 98765 43212</p>
+          </div>
+          <div class="contact-actions">
+            <button class="c-btn" onclick="callPlace('Riya')">📞</button>
+            <button class="c-btn" onclick="sendSMS('Riya')">💬</button>
+          </div>
+        </div>
+      </div>
+      <button class="add-contact-btn" onclick="showToast('Contact added!')">+ Add Trusted Contact</button>
+      <div class="offline-sms-card">
+        <span>📵</span>
+        <div>
+          <p class="offline-title">Offline SMS Alert</p>
+          <p class="offline-sub">Alerts sent via SMS when internet is unavailable</p>
+        </div>
+        <div class="toggle on" id="offlineToggle" onclick="toggleOffline()"></div>
+      </div>
+      <nav class="bottom-nav">
+        <button class="nav-btn" onclick="showScreen('home')"><span>🏠</span><span>Home</span></button>
+        <button class="nav-btn" onclick="showScreen('tracking')"><span>📍</span><span>Track</span></button>
+        <button class="nav-btn" onclick="showScreen('ai')"><span>🤖</span><span>AI</span></button>
+        <button class="nav-btn" onclick="showScreen('nearby')"><span>🗺️</span><span>Nearby</span></button>
+        <button class="nav-btn" onclick="showScreen('settings')"><span>⚙️</span><span>Settings</span></button>
+      </nav>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>Settings</h2>
+      </div>
+      <div class="settings-list">
+        <div class="setting-item">
+          <span>🗣️ Voice Activation ("Help")</span>
+          <div class="toggle on"></div>
+        </div>
+        <div class="setting-item">
+          <span>🤖 AI Auto-Detection</span>
+          <div class="toggle on"></div>
+        </div>
+        <div class="setting-item">
+          <span>📵 Offline SMS Alerts</span>
+          <div class="toggle on"></div>
+        </div>
+        <div class="setting-item">
+          <span>📍 Background Location</span>
+          <div class="toggle on"></div>
+        </div>
+        <div class="setting-item">
+          <span>🔔 Emergency Notifications</span>
+          <div class="toggle on"></div>
+        </div>
+        <div class="setting-item">
+          <span>📞 Fake Call Schedule</span>
+          <div class="toggle"></div>
+        </div>
+        <div class="setting-item">
+          <span>🌙 Stealth Mode</span>
+          <div class="toggle"></div>
+        </div>
+      </div>
+      <div class="danger-zone">
+        <p class="dz-title">Emergency Numbers</p>
+        <div class="emergency-nums">
+          <div class="enum-card"><span>👮</span><span>Police – 100</span></div>
+          <div class="enum-card"><span>🚑</span><span>Ambulance – 108</span></div>
+          <div class="enum-card"><span>👩</span><span>Women Helpline – 1091</span></div>
+        </div>
+      </div>
+      <nav class="bottom-nav">
+        <button class="nav-btn" onclick="showScreen('home')"><span>🏠</span><span>Home</span></button>
+        <button class="nav-btn" onclick="showScreen('tracking')"><span>📍</span><span>Track</span></button>
+        <button class="nav-btn" onclick="showScreen('ai')"><span>🤖</span><span>AI</span></button>
+        <button class="nav-btn" onclick="showScreen('nearby')"><span>🗺️</span><span>Nearby</span></button>
+        <button class="nav-btn active" onclick="showScreen('settings')"><span>⚙️</span><span>Settings</span></button>
+      </nav>
+    </div>
+
+    <!-- Fake Call Screen -->
+    <div id="fakecall" class="screen fakecall-screen">
+      <div class="call-bg"></div>
+      <div class="call-content">
+        <div class="caller-avatar">👩</div>
+        <p class="caller-name">Mom</p>
+        <p class="caller-status">Incoming Call...</p>
+        <div class="call-actions">
+          <button class="call-decline" onclick="showScreen('home')">📵</button>
+          <button class="call-accept" onclick="acceptFakeCall()">📞</button>
+        </div>
+        <p class="call-hint">This is a fake call to help you escape</p>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
